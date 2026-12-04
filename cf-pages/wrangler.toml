@@ -1,0 +1,14 @@
+# Cloudflare Pages 配置文件（可选：使用 wrangler CLI 部署时参考）
+# 若使用 Cloudflare Dashboard 网页直接上传（Direct Upload），只需上传 _worker.js，
+# 并在 Pages 项目 Settings -> Functions -> KV namespace bindings 中绑定 PROBE_KV 即可。
+#
+# 零环境变量部署：无需在 Cloudflare 控制台配置任何环境变量，所有出站路由、管理员账号密码、
+# DoH、外观与检测配置均在登录后台后的「设置」面板中可视化管理并持久化到 PROBE_KV。
+
+name = "netprobe"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "."
+
+[[kv_namespaces]]
+binding = "PROBE_KV"
+id = "替换为你的_KV_NAMESPACE_ID"

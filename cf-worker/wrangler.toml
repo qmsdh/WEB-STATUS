@@ -1,0 +1,13 @@
+# Cloudflare Worker 配置文件（可直接 npx wrangler deploy 部署）
+# 也可直接在 Cloudflare Dashboard -> Workers & Pages -> 创建 Worker -> 粘贴 worker.js 源码部署
+#
+# 零环境变量部署：只需绑定下方的 PROBE_KV，所有出站路由、管理员账号密码、DoH、外观与检测配置
+# 均在登录后台后的「设置」面板中可视化管理，并自动持久化存储在 KV 中。
+
+name = "netprobe-worker"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[[kv_namespaces]]
+binding = "PROBE_KV"
+id = "替换为你的_KV_NAMESPACE_ID"
